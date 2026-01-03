@@ -359,8 +359,10 @@ class ModelWorker:
         valid_cache_loc = np.arange(bs)
         invalid_cache_loc = np.array([0] * (invalid_cache_loc_size), dtype=jnp.int32)
         lora_ids = ["0"] * bs
+        request_ids = ["0"] * bs
 
         return ModelWorkerBatch(
+            request_ids = request_ids,
             bid=1,
             forward_mode=mode,
             input_ids=np.concat([valid_input_ids, invalid_input_ids], axis=0),
